@@ -30,7 +30,7 @@ class MainActivity : Activity() {
     private val adapter: BluetoothAdapter? by lazy {
         (getSystemService(Context.BLUETOOTH_SERVICE) as android.bluetooth.BluetoothManager).adapter
     }
-    private val mainExecutor: Executor by lazy { Executor { runOnUiThread(it) } }
+    private val uiExecutor: Executor by lazy { Executor { runOnUiThread(it) } }
 
     private val callback = object : BluetoothHidDevice.Callback() {
         override fun onAppStatusChanged(device: BluetoothDevice?, registered: Boolean) {
@@ -143,7 +143,7 @@ class MainActivity : Activity() {
         val sdp = BluetoothHidDeviceAppSdpSettings(
             "Jio Smart Remote", "Phone keyboard and mouse", "Tosif", BluetoothHidDevice.SUBCLASS1_COMBO, REPORT_DESCRIPTOR
         )
-        val accepted = service.registerApp(sdp, null, null, mainExecutor, callback)
+        val accepted = service.registerApp(sdp, null, null, uiExecutor, callback)
         append("registerApp() request accepted=$accepted; wait for onAppStatusChanged callback")
         status.text = "Registering HID…"
     }
